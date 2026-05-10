@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Fashion Hub</title>
+  <link rel="icon" type="image/x-icon" href="./assets/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-bag-heart"></i> Fashion Hub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a href="cart.html" class="btn btn-warning ms-lg-3 position-relative">
+          <i class="bi bi-cart"></i>
+          <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-5 bg-dark text-white text-center">
+    <div class="container py-4">
+      <h1 class="fw-bold display-4">Secure Checkout</h1>
+      <p class="lead mb-0 text-white-50">Complete your payment details below to place your order.</p>
+    </div>
+  </section>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container max-w-1000">
+      
+      <!-- Success Alert -->
+      <div id="checkoutAlert" class="alert alert-success d-none text-center p-4 rounded-4 shadow-sm mb-4">
+        <i class="bi bi-check-circle-fill display-4 text-success mb-3 d-block"></i>
+        <h4 class="fw-bold">Payment Successful!</h4>
+        <p class="mb-0">Your order has been placed. Thank you for shopping with Fashion Hub.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+            <h4 class="fw-bold mb-4 border-bottom pb-3"><i class="bi bi-credit-card-fill text-dark me-2"></i> Payment Details</h4>
+            
+            <form id="checkoutForm" onsubmit="processCheckout(event)">
+              
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="fullName" placeholder="Full Name" required>
+                    <label for="fullName">Full Name</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control bg-light border-0" id="emailAdd" placeholder="Email Address" required>
+                    <label for="emailAdd">Email Address</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="address" placeholder="Shipping Address" required>
+                    <label for="address">Shipping Address</label>
+                  </div>
+                </div>
+              </div>
+
+              <h5 class="fw-bold mb-3 mt-4">Card Information</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="bankName" placeholder="Bank Name" required>
+                    <label for="bankName">Bank Name</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-1 ms-2">
+                    <small class="text-muted fw-bold" style="font-size: 0.75rem;">Format: 1234567812345678</small>
+                  </div>
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="cardNo" placeholder="Card Number" pattern="[0-9]{16}" title="16 Digit Card Number" required>
+                    <label for="cardNo">Card Number (16 digits)</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="expiry" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Format: MM/YY" required>
+                    <label for="expiry">Expiry Date (MM/YY)</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control bg-light border-0" id="cvv" placeholder="CVV" pattern="[0-9]{3,4}" title="3 or 4 Digit CVV" required>
+                    <label for="cvv">CVV</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <button type="submit" class="btn btn-dark btn-lg w-100 rounded-pill fw-bold transition-hover py-3">
+                  <i class="bi bi-lock-fill me-2"></i> Pay Now & Submit Order
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-white pt-5 pb-3 mt-auto bg-dark">
+    <div class="container">
+      <div class="row g-4 text-center text-md-start">
+        <div class="col-md-4">
+          <h5>Fashion Hub</h5>
+          <p>Your destination for modern fashion trends.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Home</a></li>
+            <li><a href="products.html" class="text-white">Products</a></li>
+            <li><a href="about.html" class="text-white">About</a></li>
+            <li><a href="contact.html" class="text-white">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Follow Us</h5>
+          <p> <i class="bi bi-facebook"></i> <i class="bi bi-instagram"></i> <i class="bi bi-twitter"></i> </p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center mb-0">© 2026 Fashion Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
